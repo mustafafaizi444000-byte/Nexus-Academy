@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nexus Academy</title>
+<link rel="stylesheet"href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+
+</head>
+<body>
+
+<!-- ── REGISTRATION OVERLAY ─────────────────────────────────── -->
+<div id="reg-overlay">
+  <div class="reg-card">
+    <div class="big-logo">Nexus Academy</div>
+    <p id="reg-subtitle">Enter your name to begin your learning journey</p>
+    <input type="text" id="reg-input" placeholder="Your full name" maxlength="40"/>
+    <button class="btn-primary" id="reg-btn" onclick="register()">Begin Learning →</button>
+  </div>
+</div>
+
+<!-- ── HEADER ───────────────────────────────────────────────── -->
+<header id="app-header">
+  <div class="header-inner">
+    <div class="logo">Nexus<br/><span>ACADEMY</span></div>
+    <nav>
+      <button class="nav-btn active" data-section="dashboard" onclick="navigate(this)" data-i18n="nav_dashboard">Dashboard</button>
+      <button class="nav-btn" data-section="classes"   onclick="navigate(this)" data-i18n="nav_classes">My Classes</button>
+      <button class="nav-btn" data-section="exams"     onclick="navigate(this)" data-i18n="nav_exams">Exams</button>
+      <button class="nav-btn" data-section="rankings"  onclick="navigate(this)" data-i18n="nav_rankings">Rankings</button>
+    </nav>
+    <div class="header-controls">
+      <div class="streak-badge">🔥 <span id="header-streak">0</span></div>
+      <div class="xp-pill"><span class="icon">⚡</span> <span id="header-xp">0</span> XP</div>
+      <select class="lang-select" onchange="setLang(this.value)">
+        <option value="en">EN</option>
+        <option value="fa">دری</option>
+        <option value="tr">TR</option>
+      </select>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+    </div>
+  </div>
+</header>
+
+<!-- ── MAIN CONTENT ─────────────────────────────────────────── -->
+<main id="main-content">
+
+  <!-- DASHBOARD -->
+  <div id="section-dashboard" class="section active">
+    <div class="page-heading">
+      <h2 id="dash-greeting">Welcome back!</h2>
+      <p data-i18n="dash_sub">Track your progress and keep the streak alive.</p>
+    </div>
+    <div class="dash-hero">
+      <div class="stat-card accent-xp">
+        <div class="stat-label" data-i18n="stat_xp">Total XP</div>
+        <div class="stat-value" id="dash-xp">0</div>
+        <div class="stat-sub" data-i18n="stat_xp_sub">Experience Points</div>
+        <div class="stat-icon">⚡</div>
+      </div>
+      <div class="stat-card accent-str">
+        <div class="stat-label" data-i18n="stat_streak">Day Streak</div>
+        <div class="stat-value" id="dash-streak">0</div>
+        <div class="stat-sub" data-i18n="stat_streak_sub">Consecutive Days</div>
+        <div class="stat-icon">🔥</div>
+      </div>
+      <div class="stat-card accent-lvl">
+        <div class="stat-label" data-i18n="stat_level">Level</div>
+        <div class="stat-value" id="dash-level">1</div>
+        <div class="stat-sub" data-i18n="stat_level_sub">Current Level</div>
+        <div class="stat-icon">🎯</div>
+      </div>
+    </div>
+
+    <div class="section-title" data-i18n="progress_title">Course Progress <span data-i18n="progress_span">This week</span></div>
+    <div class="progress-block" style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:28px;">
+      <div class="progress-row">
+        <div class="progress-label" data-i18n="course_math">Mathematics</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="pb-math" style="width:0%;background:linear-gradient(90deg,#6c63ff,#8b5cf6)"></div></div>
+        <div class="progress-pct" id="pt-math">0%</div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label" data-i18n="course_eng">Advanced English</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="pb-eng" style="width:0%;background:linear-gradient(90deg,#43e97b,#38f9d7)"></div></div>
+        <div class="progress-pct" id="pt-eng">0%</div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label">JavaScript</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="pb-js" style="width:0%;background:linear-gradient(90deg,#ffd700,#ff8c42)"></div></div>
+        <div class="progress-pct" id="pt-js">0%</div>
+      </div>
+    </div>
+
+    <div class="section-title" data-i18n="activity_title">Weekly Activity</div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:24px;">
+      <div class="activity-grid" id="activity-grid"></div>
+      <p style="font-size:.78rem;color:var(--text3);margin-top:10px;" data-i18n="activity_sub">Each square = one day. Green = completed a lesson.</p>
+    </div>
+  </div>
+
+  <!-- CLASSES -->
+  <div id="section-classes" class="section">
+    <!-- Class Grid -->
+    <div id="classes-list-view">
+      <div class="page-heading">
+        <h2 data-i18n="classes_title">My Classes</h2>
+        <p data-i18n="classes_sub">Choose a subject to explore lessons and exercises.</p>
+      </div>
+      <div class="classes-grid">
+        <div class="class-card" onclick="openLesson('math')">
+          <div class="class-banner" style="background:linear-gradient(135deg,#1a1040,#2d1b69)">🧮</div>
+          <div class="class-body">
+            <div class="class-title" data-i18n="course_math">Mathematics</div>
+            <div class="class-desc" data-i18n="math_desc">Comprehensive Kankor prep covering algebra, geometry, trigonometry, and statistics.</div>
+            <div class="class-meta">
+              <span class="class-badge" data-i18n="badge_kankor">Kankor Prep</span>
+              <span class="class-progress" id="math-progress-label">0 / 4 modules</span>
+            </div>
+          </div>
+        </div>
+        <div class="class-card" onclick="openLesson('english')">
+          <div class="class-banner" style="background:linear-gradient(135deg,#0d2b1a,#1a4d32)">📖</div>
+          <div class="class-body">
+            <div class="class-title" data-i18n="course_eng">Advanced English</div>
+            <div class="class-desc" data-i18n="eng_desc">Grammar mastery, academic writing, vocabulary expansion, and reading comprehension.</div>
+            <div class="class-meta">
+              <span class="class-badge" data-i18n="badge_advanced">Advanced</span>
+              <span class="class-progress" id="eng-progress-label">0 / 4 modules</span>
+            </div>
+          </div>
+        </div>
+        <div class="class-card" onclick="openLesson('js')">
+          <div class="class-banner" style="background:linear-gradient(135deg,#2b2000,#4d3900)">💻</div>
+          <div class="class-body">
+            <div class="class-title">JavaScript</div>
+            <div class="class-desc" data-i18n="js_desc">Modern JavaScript from fundamentals to advanced concepts like async/await and APIs.</div>
+            <div class="class-meta">
+              <span class="class-badge" data-i18n="badge_coding">Coding</span>
+              <span class="class-progress" id="js-progress-label">0 / 4 modules</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lesson Detail View -->
+    <div id="lesson-view">
+      <div class="lesson-header">
+        <button class="back-btn" onclick="closeLesson()">← <span data-i18n="back">Back</span></button>
+        <h2 class="lesson-title-h" id="lesson-title-h"></h2>
+      </div>
+      <div class="lesson-meta-row" id="lesson-meta-row"></div>
+      <div class="lesson-modules" id="lesson-modules-container"></div>
+    </div>
+  </div>
+
+  <!-- EXAMS -->
+  <div id="section-exams" class="section">
+    <div class="page-heading">
+      <h2 data-i18n="exams_title">Kankor Exams</h2>
+      <p data-i18n="exams_sub">Simulate real Kankor evaluations and get instant results.</p>
+    </div>
+    <div class="exam-tabs">
+      <button class="exam-tab active" onclick="switchExam(this,'1402')">Kankor 1402</button>
+      <button class="exam-tab" onclick="switchExam(this,'1403')">Kankor 1403</button>
+      <button class="exam-tab" onclick="switchExam(this,'1404')">Kankor 1404</button>
+    </div>
+    <div id="exam-1402" class="exam-panel active"></div>
+    <div id="exam-1403" class="exam-panel"></div>
+    <div id="exam-1404" class="exam-panel"></div>
+  </div>
+
+  <!-- RANKINGS -->
+  <div id="section-rankings" class="section">
+    <div class="page-heading">
+      <h2 data-i18n="rank_title">Global Rankings</h2>
+      <p data-i18n="rank_sub">Top learners on Nexus Academy worldwide.</p>
+    </div>
+    <div class="ranking-list" id="ranking-list"></div>
+  </div>
+
+</main>
+
+<!-- ── TOAST ────────────────────────────────────────────────── -->
+<div id="toast">🎉 <span id="toast-msg"></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
